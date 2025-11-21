@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "generated_at": "2025-11-04T00:54:35.406965106Z",
+    "solsec_version": "0.2.1",
+    "scan_target": "N/A",
+    "total_files_scanned": 1,
+    "scan_duration_ms": 0
+  },
+  "summary": {
+    "total_issues": 5,
+    "critical_issues": 0,
+    "high_issues": 0,
+    "medium_issues": 5,
+    "low_issues": 0,
+    "issues_by_rule": {
+      "integer_overflow": 5
+    },
+    "files_with_issues": [
+      "./src/lib.rs"
+    ]
+  },
+  "analysis_results": [
+    {
+      "rule_name": "integer_overflow",
+      "severity": "medium",
+      "message": "Potential integer overflow. Consider using checked arithmetic operations.",
+      "file_path": "./src/lib.rs",
+      "line_number": 292,
+      "column": null,
+      "code_snippet": "space = 8 + PriceFeed::SIZE,",
+      "suggestion": "Use checked_add(), checked_sub(), or checked_mul()"
+    },
+    {
+      "rule_name": "integer_overflow",
+      "severity": "medium",
+      "message": "Potential integer overflow. Consider using checked arithmetic operations.",
+      "file_path": "./src/lib.rs",
+      "line_number": 372,
+      "column": null,
+      "code_snippet": "pub mint: Pubkey,          // PEGGED_MINT (Token-2022)",
+      "suggestion": "Use checked_add(), checked_sub(), or checked_mul()"
+    },
+    {
+      "rule_name": "integer_overflow",
+      "severity": "medium",
+      "message": "Potential integer overflow. Consider using checked arithmetic operations.",
+      "file_path": "./src/lib.rs",
+      "line_number": 381,
+      "column": null,
+      "code_snippet": "impl Config { pub const SIZE: usize = 32*3 + 1 + 8 + 1+ 1 + 1; }",
+      "suggestion": "Use checked_add(), checked_sub(), or checked_mul()"
+    },
+    {
+      "rule_name": "integer_overflow",
+      "severity": "medium",
+      "message": "Potential integer overflow. Consider using checked arithmetic operations.",
+      "file_path": "./src/lib.rs",
+      "line_number": 391,
+      "column": null,
+      "code_snippet": "#[account(init, payer=payer, seeds=[CFG_SEED], bump, space=8+Config::SIZE)]",
+      "suggestion": "Use checked_add(), checked_sub(), or checked_mul()"
+    },
+    {
+      "rule_name": "integer_overflow",
+      "severity": "medium",
+      "message": "Potential integer overflow. Consider using checked arithmetic operations.",
+      "file_path": "./src/lib.rs",
+      "line_number": 482,
+      "column": null,
+      "code_snippet": "pub const SIZE: usize = 8 + 1 + 8 + 2 + 8 + 4 + 2 + 32 + 1 + 1; // = 66",
+      "suggestion": "Use checked_add(), checked_sub(), or checked_mul()"
+    }
+  ],
+  "fuzz_results": null,
+  "recommendations": [
+    "Consider using checked arithmetic operations for 5 overflow-prone locations.",
+    "Run tests after fixing issues to ensure functionality is preserved.",
+    "Consider setting up CI/CD integration to catch issues early."
+  ]
+}

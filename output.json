@@ -1,0 +1,205 @@
+[
+    {
+        "name": "Account Reinitialization",
+        "description": "When account initialization is not properly validated against reinitialization attempts, callers of the program may try to reinitialize an existing account to manipulate its data and state.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_functions_by_names(initialize, init) -> 2 nodes",
+            "[d] [dsl_log] find_by_names(authority) -> 0 nodes",
+            "[d] [dsl_log] find_by_names(authority) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No nodes found"
+        ]
+    },
+    {
+        "name": "Random Authority Generation",
+        "description": "Detects generation of random/unique Pubkey for authority which bypasses proper authority validation.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_names(new_unique) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No nodes found"
+        ]
+    },
+    {
+        "name": "Missing Signer Check",
+        "description": "Signer checks verify whether an account owner has authorized the requested transaction. Failing to perform these checks might result in unintended operations executable by any account.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_names(Signer) -> 10 nodes",
+            "[d] [dsl_log] exit_on_value() -> StopIteration: Nodes found"
+        ]
+    },
+    {
+        "name": "Unchecked Arithmetics",
+        "description": "Unchecked arithmetic operations can lead to integer overflow/underflow issues.",
+        "severity": "Low",
+        "certainty": "Medium",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_names(checked_add, checked_sub, checked_mul, checked_div) -> 5 nodes",
+            "[d] [dsl_log] exit_on_value() -> StopIteration: Nodes found"
+        ]
+    },
+    {
+        "name": "PDA Sharing",
+        "description": "Reuse of a PDA across multiple authority domains can lead to unauthorized data or funds access.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(token, transfer) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found"
+        ]
+    },
+    {
+        "name": "Missing Owner Check",
+        "description": "The Account struct includes an owner field indicating the key associated with that account's owner. This field should be used to ensure a caller of an owner-only intended functionality, is in fact the owner.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(derive, Accounts) -> 8 nodes",
+            "[d] [dsl_log] exit_on_none() -> continued (8 nodes)",
+            "[d] [dsl_log] find_by_names(SplTokenAccount) -> 0 nodes",
+            "[d] [dsl_log] find_comparison_to_any(owner) -> 0 nodes",
+            "[d] [dsl_log] find_member_accesses(owner) -> 1 nodes"
+        ]
+    },
+    {
+        "name": "Missing Transfer Amount Validation",
+        "description": "Ensure that token transfers validate the amount being transferred. Transfers should not allow negative values or amounts exceeding the account balance.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(token, transfer) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found"
+        ]
+    },
+    {
+        "name": "Arbitrary Cross-Program Invocation",
+        "description": "If not validated properly, when a program implements a Cross-Program Invocation, callers of the program may provide an arbitrary or untrusted program - manipulating the program to call instructions on an untrusted target program.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(solana_program, program, invoke) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found"
+        ]
+    },
+    {
+        "name": "Division Before Multiplication Precision Loss",
+        "description": "Detects math expressions where division occurs before multiplication in the same arithmetic expression, leading to integer truncation and precision loss.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_access_path(binary.left.binary.right.lit) -> 13 nodes"
+        ]
+    },
+    {
+        "name": "Unvalidated Fee Assignment",
+        "description": "Detects direct assignments of fee configuration fields when there is no preceding require check in the same function.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_access_path(assign) -> 95 nodes"
+        ]
+    },
+    {
+        "name": "Duplicate Mutable Accounts",
+        "description": "When there are two or more accounts with mutable data, a check must be in place to ensure mutation of each account is differentiated properly, to avoid unintended data modification of other accounts.",
+        "severity": "Medium",
+        "certainty": "Medium",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(derive, Accounts) -> 8 nodes",
+            "[d] [dsl_log] exit_on_none() -> continued (8 nodes)",
+            "[d] [dsl_log] find_mutables() -> 8 nodes",
+            "[d] [dsl_log] exit_on_none() -> continued (8 nodes)",
+            "[d] [dsl_log] find_macro_attribute_by_names(constraint) -> 4 nodes",
+            "[d] [dsl_log] exit_on_value() -> StopIteration: Nodes found"
+        ]
+    },
+    {
+        "name": "Closing Accounts Insecurely",
+        "description": "Closing accounts in Solana requires transferring the lamports remaining in the account. When lamports are zeroed, the Solana runtime eventually closes the account. Improperly setting the account for closure could cause account reinitialization type attacks.",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_method_calls(lamports, borrow_mut) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No nodes found"
+        ]
+    },
+    {
+        "name": "Unvalidated Sysvar Account",
+        "description": "Sysvars are special Solana accounts that provide access to dynamically updated data. When using them, it's important to verify the interaction is made to the real inteded system variable account, and not to fraudulent or inorrect ones.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(clock, key) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found",
+            "[d] [dsl_log] find_chained_calls(epoch_schedule, key) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found",
+            "[d] [dsl_log] find_chained_calls(instructions, key) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found",
+            "[d] [dsl_log] find_chained_calls(rent, key) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found"
+        ]
+    },
+    {
+        "name": "Missing Bump Seed Canonicalization",
+        "description": "If a program is deriving a bump seed for a Program Derived Address (PDA) without ensuring its uniqueness, it could lead to collisions or unexpected insecure logical occurrences. Check for usage of program_id which is not part of Pubkey::find_program_address and there is a usage of \"bump\"",
+        "severity": "Medium",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_member_accesses(program_id) -> 2 nodes",
+            "[d] [dsl_log] exit_on_none() -> continued (2 nodes)",
+            "[d] [dsl_log] find_chained_calls(Pubkey, find_program_address) -> 2 nodes",
+            "[d] [dsl_log] exit_on_value() -> StopIteration: Node lists found"
+        ]
+    },
+    {
+        "name": "Account Data Matching",
+        "description": "Unpacking account structures without verifying authorization might allow an attacker to view or modify account data unintentionally. Therefore, account unpack operations should be accompanied by appropriate ownership verification.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_chained_calls(SplTokenAccount, unpack) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No node lists found",
+            "[d] [dsl_log] first() -> StopIteration: No node lists found"
+        ]
+    },
+    {
+        "name": "Type Cosplay",
+        "description": "When two account types can be deserialized with the exact same values, a malicious user could substitute between the account types, leading to unexpected execution and possible authorization bypass depending on how the data is used. Using try_from_slice does not check for the necessary discriminator.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_by_child(AccountInfo) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No nodes found"
+        ]
+    },
+    {
+        "name": "Account Precreation DoS",
+        "description": "Detects unsafe account owner assignments without prior validation.",
+        "severity": "Low",
+        "certainty": "Low",
+        "locations": [],
+        "debug": [
+            "[d] [dsl_log] find_assignments(owner, key) -> 0 nodes",
+            "[d] [dsl_log] exit_on_none() -> StopIteration: No nodes found"
+        ]
+    }
+]

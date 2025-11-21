@@ -1,0 +1,29 @@
+[2025-10-31T20:51:26.880Z] 🔄 NG price daemon started (program=5dCqLPVpcQCv12Q3zo4GrW9s3XpbWaRmLvabnLtLfFAa, feed=F3UxupXVzSCpMpGx6j9YdL4NKA32iuiyCCEx1V6oEvsn)
+[2025-10-31T20:51:30.133Z] ⚠️ update failed (1): API 400
+[2025-10-31T20:52:32.174Z] ⚠️ update failed (2): API 400
+[2025-10-31T20:54:30.547Z] 🔄 NG price daemon started (program=5dCqLPVpcQCv12Q3zo4GrW9s3XpbWaRmLvabnLtLfFAa, feed=F3UxupXVzSCpMpGx6j9YdL4NKA32iuiyCCEx1V6oEvsn)
+[2025-10-31T20:54:34.044Z] ⚠️ update failed (1): API 400
+[2025-10-31T20:55:35.841Z] ⚠️ update failed (2): API 400
+[2025-10-31T20:56:29.952Z] 🔄 NG price daemon started (program=5dCqLPVpcQCv12Q3zo4GrW9s3XpbWaRmLvabnLtLfFAa, feed=F3UxupXVzSCpMpGx6j9YdL4NKA32iuiyCCEx1V6oEvsn)
+[2025-10-31T20:56:35.017Z] ⚠️ update failed (1): AnchorError caused by account: feed. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected.
+Program log: Left:
+Program log: 5dCqLPVpcQCv12Q3zo4GrW9s3XpbWaRmLvabnLtLfFAa
+Program log: Right:
+Program log: Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv
+[2025-10-31T20:57:50.913Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T20:57:55.507Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T21:00:49.696Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:00:54.431Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T21:03:58.444Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:04:02.660Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T21:28:21.404Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:28:37.502Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T21:29:09.962Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:29:16.191Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T21:39:57.058Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:40:05.664Z] ✅ setPrice → $36.0000 | micro=36000000 | tx=291jjqF71tGxNUYCD56thFJi8dkfgAqgSbTMjZXy3ogHUSQ36GeN2yC7nY9kfgo4rWKnZiEEH8RJzgNLDzT1b4kB
+[2025-10-31T21:42:18.797Z] 🔄 NG price daemon started (program=Eq34CG6L6xNXwfjwJjDSQ2z51QQt9PmbsznnWMmmjcfv, feed=DjtP7xggwaHQawTjwZ3xT2UQDzGfijX5dk9LEsCRgtmD)
+[2025-10-31T21:42:23.452Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:443. Error Code: Breaker. Error Number: 6003. Error Message: Circuit breaker tripped.
+[2025-10-31T23:52:29.799Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-10-31T23:52:37.638Z] ✅ setPrice → $1575.4000 | micro=1575400000 | tx=Aoy4a6P7AHWWoTV2sSknivJLEqMTWEqKf8HBWDDHDmS6Qa7yZRs3oGHCuNhx3DjNGjHszdii2W1hdJ4wPPmhU9h
+[2025-10-31T23:52:38.188Z] ⚠️ Telegram failed: fetch failed

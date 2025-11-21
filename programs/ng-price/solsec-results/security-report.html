@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solana Security Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto; margin: 0; padding: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 8px 8px 0 0; }
+        .content { padding: 30px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { 
+            background: #f8f9fa; 
+            padding: 20px; 
+            border-radius: 8px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            border: 2px solid transparent;
+        }
+        .stat-card:hover { 
+            background: #e9ecef; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+        }
+        .stat-card.clickable { 
+            cursor: pointer; 
+        }
+        .stat-card.clickable:hover { 
+            border-color: #007bff; 
+        }
+        .stat-card:not(.clickable) { 
+            cursor: not-allowed; 
+        }
+        .stat-number { font-size: 2em; font-weight: bold; margin-bottom: 5px; }
+        .critical { color: #dc3545; }
+        .high { color: #fd7e14; }
+        .medium { color: #ffc107; }
+        .low { color: #28a745; }
+        .issue { 
+            border-left: 4px solid #dee2e6; 
+            margin: 10px 0; 
+            padding: 15px; 
+            background: #f8f9fa; 
+            border-radius: 4px; 
+            color: #495057;
+        }
+        .issue.critical { border-left-color: #dc3545; }
+        .issue.high { border-left-color: #fd7e14; }
+        .issue.medium { border-left-color: #ffc107; }
+        .issue.low { border-left-color: #28a745; }
+        .issue h4 { 
+            color: #212529; 
+            margin-top: 0; 
+            margin-bottom: 12px; 
+        }
+        .issue p { 
+            color: #495057; 
+            margin-bottom: 8px; 
+        }
+        .code { 
+            background: #f8f9fa; 
+            padding: 12px; 
+            border-radius: 6px; 
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; 
+            margin: 10px 0; 
+            border: 1px solid #e9ecef;
+            color: #495057 !important;
+            font-size: 0.9em;
+            line-height: 1.4;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* Syntax highlighting for code */
+        .code .keyword { color: #d73a49 !important; font-weight: 600; }
+        .code .string { color: #032f62 !important; }
+        .code .comment { color: #6a737d !important; font-style: italic; }
+        .code .number { color: #005cc5 !important; }
+        .code .function { color: #6f42c1 !important; }
+        .code .type { color: #e36209 !important; }
+        .code .operator { color: #d73a49 !important; }
+        .code .punctuation { color: #586069 !important; }
+        .recommendations { background: #e3f2fd; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        
+        /* Severity Section Styles */
+        .severity-section { 
+            margin: 30px 0; 
+            padding: 20px; 
+            border-radius: 8px; 
+            background: #fafbfc; 
+            border: 1px solid #e9ecef; 
+        }
+        .severity-header { 
+            font-size: 1.4em; 
+            font-weight: 600; 
+            margin-bottom: 20px; 
+            padding: 15px; 
+            border-radius: 6px; 
+            background: #ffffff; 
+            border-left: 4px solid; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .severity-header.critical { 
+            border-left-color: #dc3545; 
+            background: linear-gradient(90deg, #fff5f5 0%, #ffffff 100%); 
+        }
+        .severity-header.high { 
+            border-left-color: #fd7e14; 
+            background: linear-gradient(90deg, #fff7ed 0%, #ffffff 100%); 
+        }
+        .severity-header.medium { 
+            border-left-color: #ffc107; 
+            background: linear-gradient(90deg, #fffbf0 0%, #ffffff 100%); 
+        }
+        .severity-header.low { 
+            border-left-color: #28a745; 
+            background: linear-gradient(90deg, #f0fff4 0%, #ffffff 100%); 
+        }
+        .severity-badge { 
+            display: inline-block; 
+            padding: 4px 8px; 
+            border-radius: 4px; 
+            font-size: 0.85em; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            color: white; 
+        }
+        .severity-badge.critical { 
+            background: #dc3545; 
+        }
+        .severity-badge.high { 
+            background: #fd7e14; 
+        }
+        .severity-badge.medium { 
+            background: #ffc107; 
+            color: #212529; 
+        }
+        .severity-badge.low { 
+            background: #28a745; 
+        }
+        
+        /* Enhanced Suggestion Styling */
+        .suggestion-container { 
+            background: #f8f9fb; 
+            border: 1px solid #e9ecef; 
+            border-radius: 8px; 
+            padding: 16px; 
+            margin: 12px 0; 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .suggestion-header { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 12px; 
+            font-weight: 600; 
+            color: #495057;
+        }
+        .suggestion-icon { 
+            margin-right: 8px; 
+            font-size: 1.2em; 
+        }
+        .suggestion-content { 
+            line-height: 1.6; 
+        }
+        .suggestion-option { 
+            background: #ffffff; 
+            border: 1px solid #dee2e6; 
+            border-radius: 6px; 
+            padding: 12px; 
+            margin: 8px 0; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .suggestion-option-title { 
+            font-weight: 600; 
+            color: #28a745; 
+            margin-bottom: 8px; 
+            display: flex;
+            align-items: center;
+        }
+        .option-number { 
+            background: #28a745; 
+            color: white; 
+            border-radius: 50%; 
+            width: 20px; 
+            height: 20px; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 0.8em; 
+            margin-right: 8px; 
+        }
+        .before-after { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+            margin: 12px 0; 
+        }
+        .before-after-item { 
+            background: #f8f9fa; 
+            border-radius: 4px; 
+            padding: 8px 12px; 
+        }
+        .before-after-label { 
+            font-size: 0.85em; 
+            font-weight: 600; 
+            margin-bottom: 4px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+        }
+        .before-label { 
+            color: #dc3545; 
+        }
+        .after-label { 
+            color: #28a745; 
+        }
+        .code-example { 
+            background: #f8f9fa; 
+            border: 1px solid #e9ecef; 
+            border-radius: 4px; 
+            padding: 8px 12px; 
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace; 
+            font-size: 0.9em; 
+            color: #495057; 
+            overflow-x: auto;
+        }
+        .simple-suggestion { 
+            background: #e7f3ff; 
+            border-left: 4px solid #007bff; 
+            padding: 12px; 
+            border-radius: 4px; 
+            font-style: italic; 
+        }
+        
+        @media (max-width: 768px) { 
+            .before-after { 
+                grid-template-columns: 1fr; 
+            } 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Solana Security Report</h1>
+            <p>Generated on 2025-11-04T00:54:35.410836170Z by solsec v0.2.1</p>
+        </div>
+        
+        <div class="content">
+            <div class="summary">
+                <div class="stat-card clickable" data-target="all-issues">
+                    <div class="stat-number">5</div>
+                    <div>Total Issues</div>
+                </div>
+                <div class="stat-card "  style="opacity: 0.5; cursor: default;">
+                    <div class="stat-number critical">0</div>
+                    <div>Critical</div>
+                </div>
+                <div class="stat-card "  style="opacity: 0.5; cursor: default;">
+                    <div class="stat-number high">0</div>
+                    <div>High</div>
+                </div>
+                <div class="stat-card clickable" data-target="medium-issues" >
+                    <div class="stat-number medium">5</div>
+                    <div>Medium</div>
+                </div>
+                <div class="stat-card "  style="opacity: 0.5; cursor: default;">
+                    <div class="stat-number low">0</div>
+                    <div>Low</div>
+                </div>
+            </div>
+
+            <h2 id="all-issues">🔍 Security Issues</h2>
+            
+            <!-- Critical Issues Section -->
+            
+            <!-- High Issues Section -->
+            
+            <!-- Medium Issues Section -->
+            <div id="medium-issues" class="severity-section">
+                <h3 class="severity-header medium">🔶 Medium Severity Issues (5)</h3>
+                <div class="issue medium">
+                    <h4>integer_overflow</h4>
+                    <p><strong>File:</strong> ./src/lib.rs (Line 292)</p>
+                    <p><strong>Severity:</strong> <span class="severity-badge medium">medium</span></p>
+                    <p>Potential integer overflow. Consider using checked arithmetic operations.</p>
+                    <div class="code">space &#x3D; 8 + PriceFeed::SIZE,</div>
+                    <div class="suggestion-container">
+                        <div class="suggestion-header">
+                            <span class="suggestion-icon">💡</span>
+                            <span>Suggested Fix</span>
+                        </div>
+                        <div class="suggestion-content">
+                            <div id="suggestion-0" class="suggestion-text">Use checked_add(), checked_sub(), or checked_mul()</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="issue medium">
+                    <h4>integer_overflow</h4>
+                    <p><strong>File:</strong> ./src/lib.rs (Line 372)</p>
+                    <p><strong>Severity:</strong> <span class="severity-badge medium">medium</span></p>
+                    <p>Potential integer overflow. Consider using checked arithmetic operations.</p>
+                    <div class="code">pub mint: Pubkey,          // PEGGED_MINT (Token-2022)</div>
+                    <div class="suggestion-container">
+                        <div class="suggestion-header">
+                            <span class="suggestion-icon">💡</span>
+                            <span>Suggested Fix</span>
+                        </div>
+                        <div class="suggestion-content">
+                            <div id="suggestion-1" class="suggestion-text">Use checked_add(), checked_sub(), or checked_mul()</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="issue medium">
+                    <h4>integer_overflow</h4>
+                    <p><strong>File:</strong> ./src/lib.rs (Line 381)</p>
+                    <p><strong>Severity:</strong> <span class="severity-badge medium">medium</span></p>
+                    <p>Potential integer overflow. Consider using checked arithmetic operations.</p>
+                    <div class="code">impl Config { pub const SIZE: usize &#x3D; 32*3 + 1 + 8 + 1+ 1 + 1; }</div>
+                    <div class="suggestion-container">
+                        <div class="suggestion-header">
+                            <span class="suggestion-icon">💡</span>
+                            <span>Suggested Fix</span>
+                        </div>
+                        <div class="suggestion-content">
+                            <div id="suggestion-2" class="suggestion-text">Use checked_add(), checked_sub(), or checked_mul()</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="issue medium">
+                    <h4>integer_overflow</h4>
+                    <p><strong>File:</strong> ./src/lib.rs (Line 391)</p>
+                    <p><strong>Severity:</strong> <span class="severity-badge medium">medium</span></p>
+                    <p>Potential integer overflow. Consider using checked arithmetic operations.</p>
+                    <div class="code">#[account(init, payer&#x3D;payer, seeds&#x3D;[CFG_SEED], bump, space&#x3D;8+Config::SIZE)]</div>
+                    <div class="suggestion-container">
+                        <div class="suggestion-header">
+                            <span class="suggestion-icon">💡</span>
+                            <span>Suggested Fix</span>
+                        </div>
+                        <div class="suggestion-content">
+                            <div id="suggestion-3" class="suggestion-text">Use checked_add(), checked_sub(), or checked_mul()</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="issue medium">
+                    <h4>integer_overflow</h4>
+                    <p><strong>File:</strong> ./src/lib.rs (Line 482)</p>
+                    <p><strong>Severity:</strong> <span class="severity-badge medium">medium</span></p>
+                    <p>Potential integer overflow. Consider using checked arithmetic operations.</p>
+                    <div class="code">pub const SIZE: usize &#x3D; 8 + 1 + 8 + 2 + 8 + 4 + 2 + 32 + 1 + 1; // &#x3D; 66</div>
+                    <div class="suggestion-container">
+                        <div class="suggestion-header">
+                            <span class="suggestion-icon">💡</span>
+                            <span>Suggested Fix</span>
+                        </div>
+                        <div class="suggestion-content">
+                            <div id="suggestion-4" class="suggestion-text">Use checked_add(), checked_sub(), or checked_mul()</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Low Issues Section -->
+
+            <div class="recommendations">
+                <h2>📋 Recommendations</h2>
+                <ul>
+                    <li>Consider using checked arithmetic operations for 5 overflow-prone locations.</li>
+                    <li>Run tests after fixing issues to ensure functionality is preserved.</li>
+                    <li>Consider setting up CI/CD integration to catch issues early.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+        <script>
+        // Smooth scrolling function for navigation (must be global for onclick)
+        function scrollToSection(sectionId) {
+            console.log('Attempting to scroll to section:', sectionId);
+            const element = document.getElementById(sectionId);
+            if (element) {
+                console.log('Element found, scrolling to:', element);
+                element.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start',
+                    inline: 'nearest'
+                });
+                // Add a subtle highlight effect
+                element.style.boxShadow = '0 0 20px rgba(0,123,255,0.3)';
+                setTimeout(() => {
+                    element.style.boxShadow = '';
+                }, 2000);
+            } else {
+                console.error('Element not found with ID:', sectionId);
+                // Fallback: try to find section by class or other means
+                const sections = document.querySelectorAll('.severity-section');
+                console.log('Available sections:', sections);
+            }
+        }
+        
+        // Enhanced suggestion formatting and syntax highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Add event listeners for navigation cards
+            document.querySelectorAll('.stat-card.clickable').forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    console.log('Card clicked:', this);
+                    const target = this.getAttribute('data-target');
+                    if (target) {
+                        console.log('Scrolling to target:', target);
+                        scrollToSection(target);
+                    } else {
+                        console.log('No data-target found on clicked card');
+                    }
+                });
+            });
+            // Apply syntax highlighting to all code blocks
+            document.querySelectorAll('.code').forEach(function(element) {
+                highlightRustCode(element);
+            });
+            
+            document.querySelectorAll('.suggestion-text').forEach(function(element) {
+                const text = element.textContent;
+                
+                // Check if it's a multi-option suggestion
+                if (text.includes('Option 1') || text.includes('Before:') || text.includes('After:')) {
+                    element.innerHTML = formatEnhancedSuggestion(text);
+                } else {
+                    // Simple suggestion
+                    element.innerHTML = '<div class="simple-suggestion">' + text + '</div>';
+                }
+            });
+            
+            // Apply syntax highlighting to code examples in suggestions
+            document.querySelectorAll('.code-example').forEach(function(element) {
+                highlightRustCode(element);
+            });
+        });
+        
+        function formatEnhancedSuggestion(text) {
+            let html = '';
+            
+            // Handle before/after patterns
+            if (text.includes('Before:') && text.includes('After:')) {
+                const lines = text.split('\n');
+                let beforeLine = '';
+                let afterLine = '';
+                
+                for (let line of lines) {
+                    if (line.trim().startsWith('Before:')) {
+                        beforeLine = line.replace('Before:', '').trim();
+                    } else if (line.trim().startsWith('After:')) {
+                        afterLine = line.replace('After:', '').trim();
+                    }
+                }
+                
+                if (beforeLine && afterLine) {
+                    html += '<div class="before-after">';
+                    html += '<div class="before-after-item">';
+                    html += '<div class="before-after-label before-label">Before</div>';
+                    html += '<div class="code-example">' + escapeHtml(beforeLine) + '</div>';
+                    html += '</div>';
+                    html += '<div class="before-after-item">';
+                    html += '<div class="before-after-label after-label">After</div>';
+                    html += '<div class="code-example">' + escapeHtml(afterLine) + '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    return html;
+                }
+            }
+            
+            // Handle multi-option patterns
+            if (text.includes('Option 1') || text.includes('Option 2') || text.includes('Option 3')) {
+                const sections = text.split(/Option \d+/);
+                const header = sections[0].trim();
+                
+                if (header) {
+                    html += '<p>' + escapeHtml(header) + '</p>';
+                }
+                
+                let optionNumber = 1;
+                for (let i = 1; i < sections.length; i++) {
+                    const optionText = sections[i].trim();
+                    if (optionText) {
+                        const lines = optionText.split('\n');
+                        const title = lines[0].replace(/^[\s\-]+/, '').trim();
+                        const codeLines = lines.slice(1).filter(line => line.trim());
+                        
+                        html += '<div class="suggestion-option">';
+                        html += '<div class="suggestion-option-title">';
+                        html += '<span class="option-number">' + optionNumber + '</span>';
+                        html += escapeHtml(title);
+                        html += '</div>';
+                        
+                        if (codeLines.length > 0) {
+                            html += '<div class="code-example">';
+                            html += escapeHtml(codeLines.join('\n'));
+                            html += '</div>';
+                        }
+                        
+                        html += '</div>';
+                        optionNumber++;
+                    }
+                }
+                
+                return html;
+            }
+            
+            // Fallback for other patterns
+            return '<div class="simple-suggestion">' + escapeHtml(text) + '</div>';
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function highlightRustCode(element) {
+            // Get the raw text content (not HTML)
+            let code = element.textContent || element.innerText;
+            
+            // If already highlighted, skip
+            if (element.querySelector('.keyword')) {
+                return;
+            }
+            
+            // Escape HTML first to prevent conflicts
+            code = escapeHtml(code);
+            
+            // Apply syntax highlighting in order (strings and comments first to protect them)
+            
+            // 1. String literals first (to protect them from other replacements)
+            code = code.replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g, '<span class="string">$&</span>');
+            code = code.replace(/'[^'\\]*(?:\\.[^'\\]*)*'/g, '<span class="string">$&</span>');
+            
+            // 2. Comments (to protect them from other replacements)
+            code = code.replace(/\/\/[^\n\r]*/g, '<span class="comment">$&</span>');
+            code = code.replace(/\/\*[\s\S]*?\*\//g, '<span class="comment">$&</span>');
+            
+            // 3. Keywords (but only outside strings and comments)
+            const keywords = [
+                'let', 'mut', 'fn', 'if', 'else', 'match', 'for', 'while', 'loop', 'break', 'continue',
+                'return', 'pub', 'mod', 'use', 'struct', 'enum', 'impl', 'trait', 'type', 'const',
+                'static', 'unsafe', 'async', 'await', 'move', 'ref', 'in', 'where', 'as', 'dyn',
+                'true', 'false', 'Some', 'None', 'Ok', 'Err', 'Result', 'Option'
+            ];
+            
+            keywords.forEach(function(keyword) {
+                // Replace keywords
+                code = code.replace(
+                    new RegExp('\\b(' + keyword + ')\\b', 'g'),
+                    '<span class="keyword">$1</span>'
+                );
+            });
+            
+            // 4. Numbers (but only outside strings/comments/existing spans)
+            code = code.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="number">$1</span>');
+            
+            // 5. Function calls (word followed by opening parenthesis)
+            code = code.replace(/\b(\w+)(\s*\()/g, '<span class="function">$1</span>$2');
+            
+            // 6. Types (capitalized identifiers)
+            code = code.replace(/\b([A-Z][a-zA-Z0-9_]*)\b/g, '<span class="type">$1</span>');
+            
+            // 7. Simple operators (just the most common ones to avoid conflicts)
+            const simpleOps = [
+                { pattern: '->', replacement: '<span class="operator">-></span>' },
+                { pattern: '=>', replacement: '<span class="operator">=></span>' },
+                { pattern: '==', replacement: '<span class="operator">==</span>' },
+                { pattern: '!=', replacement: '<span class="operator">!=</span>' }
+            ];
+            
+            simpleOps.forEach(function(op) {
+                code = code.replace(
+                    new RegExp(op.pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'),
+                    op.replacement
+                );
+            });
+            
+            element.innerHTML = code;
+        }
+    </script>
+</body>
+</html>

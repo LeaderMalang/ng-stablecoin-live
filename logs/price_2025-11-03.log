@@ -1,0 +1,148 @@
+[2025-11-03T00:51:08.098Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T00:51:26.623Z] ✅ setPrice → $1569.3000 | micro=1569300000 | tx=46KPanSu8bZ2crJnNwD8fyg8FQ25QQVGB9q3u7iyqMDxRNW7ccxmvCbafF1kUqgs6ZPeeuhGopZ7tfQtV3WQszPd
+[2025-11-03T00:51:27.422Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T00:52:52.460Z] ✅ setPrice → $1568.5000 | micro=1568500000 | tx=4W5ayCyuPoXfGU5n2KKQLZmr1AAxKx21MHosXTEYdcLaoC6WgfAXXJvtF6u3Nxtp9i89URcSfAJk2QZpbTb3WdQ
+[2025-11-03T00:52:52.885Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T00:54:03.921Z] ✅ setPrice → $1568.9000 | micro=1568900000 | tx=4PDmBwfk4wJT1t8DRyHnG6SgAq1jsrgJds2K7QzdXvSQUY6pLMyFJdftEQJ8FVYjZkKbBWacijBwYTW48n1kgGeA
+[2025-11-03T00:54:04.341Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T00:55:22.012Z] ✅ setPrice → $1568.2000 | micro=1568200000 | tx=5XdLdFpiJrqFdsVFHamKNvsQDLmtjbYYyBiCp4YwKwmjC26QuyUTZncPy4iXdssAHSD4r7zWgnmR58PMgymD6rCP
+[2025-11-03T00:55:22.422Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T00:56:37.532Z] ✅ setPrice → $1567.4000 | micro=1567400000 | tx=554CDPexasr4Cyy286FvbsHtzL92J1CnKYxCZBWzjYb4DXwjuk1zfp9VQ4CdjYe2p6QP6VrDeXZAedg5JczZkHAa
+[2025-11-03T00:56:38.165Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T00:56:39.200Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T00:58:18.191Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T00:58:24.138Z] ✅ setPrice → $1567.9000 | micro=1567900000 | tx=5TMJwxVg2xfJW3DLcRAjisr64RHGedEkKpAna46rFZE4bGRH3hJ3G6FrieWkc5qe7gpx5XLMDUyinctdhLbxcZCd
+[2025-11-03T00:58:24.536Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:05:20.799Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:05:27.754Z] ✅ setPrice → $1564.8000 | micro=1564800000 | tx=4bRqxLNejnot2dCcHH8EyUxuf5dVjxcJpBaHRsc2LtCBE41FhHS7FkGu92uHBM2D1CnhgWcSVByaAqGeNfmcEsw5
+[2025-11-03T01:05:29.279Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:06:45.037Z] ✅ setPrice → $1566.0000 | micro=1566000000 | tx=4pdGshBVKvZx4GS67yxb6zf81z6nE6dHoKbv5v8VVxjhhcxdbQFD2mqEHY91o5SWHhxWJD5HRCL1aH7W2iVYbBTy
+[2025-11-03T01:06:45.442Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:08:01.577Z] ✅ setPrice → $1566.0000 | micro=1566000000 | tx=5AX3vLjYFkWR5Ra7ERdamQqJDW6omusLuvihU1SykXuWHibA1V9VvHg8QaK8QbY8yYZ5LxX4NmSjSG3TYU4Sbtg4
+[2025-11-03T01:08:01.977Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:09:19.247Z] ✅ setPrice → $1566.0000 | micro=1566000000 | tx=8kHJTDNwxdrCi351k4s3eGLtJUVrwMCvuvcamdo8K6SyqMb7mJHKaZs9L3tx36MeoWPtWQpfqqrbv2iWQhBC8Ld
+[2025-11-03T01:09:19.654Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:12:22.614Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:12:28.710Z] ✅ setPrice → $1561.1000 | micro=1561100000 | tx=3w7MACNajaRqAyzxsQN4RDGa9q1Hvm388vfc5WGD5aWrcV2v6jThvE9vMTNn5EEMBBbmYrACthqRjn2vaxnts4Ak
+[2025-11-03T01:12:29.267Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:13:44.482Z] ✅ setPrice → $1563.7000 | micro=1563700000 | tx=q9ENX33PHhvhkKcLrTQNqTr6rj6Z8BBzf9nhRQoJBpzUkuUNTWaV4sL33xu4XkDsyHMQtgMFUTQfDUBUhsjwqeK
+[2025-11-03T01:13:44.889Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:15:03.640Z] ✅ setPrice → $1562.2000 | micro=1562200000 | tx=5WCKQG4vQFhR1m1eqY2CDYsV67YCEYKjxTTwG59MFndtB94nJQquQYuZpXQCY8TEzpkgnFFkkhTakrTNxurVVbz
+[2025-11-03T01:15:04.033Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:19:36.933Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:19:44.164Z] ✅ setPrice → $1569.3000 | micro=1569300000 | tx=5KueJ373nNzukeqGk3qdHQLtL2mDE49hReL3B9hSLzUFGsBiCCGzA5KXKHe6uvKtZC1aXiMZ5p6M29B1NRJeGQzY
+[2025-11-03T01:19:44.719Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:21:00.794Z] ✅ setPrice → $1569.0000 | micro=1569000000 | tx=4CvEvRHBiVhckYCKJycgyoAXLTUTtZn7PduwQAwjZ11Lb6KqecJNLEqgLdr6DYoHbMnyA9T4VPHnxB2w6Yk1aeVy
+[2025-11-03T01:21:02.243Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:22:18.120Z] ✅ setPrice → $1569.9000 | micro=1569900000 | tx=2wuGVTtNg4172nH8SwTjLfJ1de2gCBtRGaZyzyQANwh9j9YchBi8jdEWDWPg1w2UpD8Ti46V7Jt36P4EJdHCkCxT
+[2025-11-03T01:22:18.529Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:23:35.901Z] ✅ setPrice → $1570.1000 | micro=1570100000 | tx=yb9w9YN6wefrAg8X1ba7TTTbuUKdgFSungLpo1nKnDBZznWsnjMsRQ6hjPG5Z66Q32gRQTUMFoV6hYAoRSCQFd8
+[2025-11-03T01:23:36.305Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:24:52.867Z] ✅ setPrice → $1570.5000 | micro=1570500000 | tx=B6n1nG5hSxdyEWHW7WbjFtKvmo4Uv5xuZhqBskPpbEPvP1xQXDt9D9y8Eaqr22vJbiv2QryEkCbbdx1cqaZd2Pd
+[2025-11-03T01:24:53.419Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:26:10.086Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:476. Error Code: StaleTime. Error Number: 6001. Error Message: Timestamp not increasing.
+[2025-11-03T01:26:10.362Z] ✅ setPrice → $1574.2000 | micro=1574200000 | tx=2uUS6fdcUe3T9jYmYZUBt7Mq5pgKCRmVBGpLEA7jtwfoHg1LrAQ414eFGj8RxWsFpKgBM7ZpTJu5K3v14MH8uYGq
+[2025-11-03T01:26:10.776Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:27:28.932Z] ✅ setPrice → $1575.1000 | micro=1575100000 | tx=iBRzrPHSs4kKQv8HqBPkiCdJCcgSrwweNhGtJBDu6XniNiMAN7izwURdw7iLykqTCGC6X7A3EmERG6tXNLq8Jo7
+[2025-11-03T01:27:29.344Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:31:50.477Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:31:56.585Z] ✅ setPrice → $1576.0000 | micro=1576000000 | tx=387ueDZri9f3aVxaXhGS3vQqhAhL9XDy28qts5GTDG7CNGEbAje7Qj19TrHoK43nDJJgiQwUskdF8wBnrqGGsWFc
+[2025-11-03T01:31:57.146Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:33:12.719Z] ✅ setPrice → $1576.5000 | micro=1576500000 | tx=4oedD8qyETfBDUGctuJ32jaSwiqaBTB1gmKUjjKSvMkwFdwZoDHEuNoQQX9BnRN48wkn53F33HY25CxXSyeEJqn3
+[2025-11-03T01:33:13.122Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:39:47.030Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:39:53.597Z] ✅ setPrice → $1578.1000 | micro=1578100000 | tx=3rRRQeyReTMq9ibTMDavQGWsQroT8UsZcr5xRyFBmUaW843jXp3CvYW1hbALYAvev2KZ9o4TKM25qii24de5wnZe
+[2025-11-03T01:39:54.330Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:41:11.393Z] ✅ setPrice → $1579.0000 | micro=1579000000 | tx=5ka2zd9J2y9LeXqFMA8XD7Aj1Ro4BTZppzn5chp5ZXpFtQnkYQFVRjmhiZ2pYzHmGMEm2XqVPp6UppvnMDuRKsAY
+[2025-11-03T01:41:11.799Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:42:27.773Z] ✅ setPrice → $1578.4000 | micro=1578400000 | tx=EwXH7Jt5mLPnBRuc3cZb5aktUaCh8WdkQP2b4U23ChGV8StEgpPGGjT9yuLDuQUyt8JjFZBSMFpp7yyzp9L34yp
+[2025-11-03T01:42:28.176Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:43:45.143Z] ✅ setPrice → $1578.5000 | micro=1578500000 | tx=5bvgCruQtqpdM74Y65rYFvtJubg7pLH1YR6868p7YuxWtfkxbw6iQuQWtPfhfboyRKuNUmgiQ5zLVnWunncGKPCN
+[2025-11-03T01:43:45.539Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:45:04.058Z] ✅ setPrice → $1578.5000 | micro=1578500000 | tx=7rDU2xEgYNmwkyFEUKv57HTZSW7eCToZCXh1ZScjcH7gdsv9th6AWwkXgE8zbcj3dAFvtyUDxYTJm43uaknRyeM
+[2025-11-03T01:45:04.601Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:46:19.209Z] ✅ setPrice → $1578.0000 | micro=1578000000 | tx=3Ahd37wWJivu74J8FHCvsrqKcMLCPwWMEXbbE1As9gEWbNtjjeRKE9cGnnvm4jv6fKvi8w4wG2TLEzsSpHLargZm
+[2025-11-03T01:46:19.523Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T01:46:19.602Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:47:35.876Z] ✅ setPrice → $1577.5000 | micro=1577500000 | tx=3SPJiENGe7ZeUpkV65wvDbN71YChB87baURLFvDgxqzQD6douTuwrmxUoeA72ekEEj6RhnLzcZc6joHfKRJc7hU
+[2025-11-03T01:47:36.278Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:51:48.078Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:51:54.178Z] ✅ setPrice → $1573.5000 | micro=1573500000 | tx=5Rv82CKKZbrhPMWgVKraWbix9zQ97YG1Nx3SMubWs89FmYN8vbHHQoQLDgb6cgbmUjvnZqar7Vgvoo5dSaMv9iVM
+[2025-11-03T01:51:54.728Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:55:25.181Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T01:55:31.309Z] ✅ setPrice → $1574.9000 | micro=1574900000 | tx=2Zfz4s39TZv7caF5W9AzuEJHfbrmkCsWyYUUGttdZeuNSYtX1BAK3iArWccGEUsiaGEp5B1STKzyhKvT6n3qCXvN
+[2025-11-03T01:55:31.716Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:56:49.343Z] ✅ setPrice → $1574.9000 | micro=1574900000 | tx=xe2TYoRJbjeS3X26sCPzwv8rwwXtkwy8YNZJjm1HrRkwk4DSzH7hhtERzgkuWH6UYF2rGzNsGEGv6nnGW6mfb8Y
+[2025-11-03T01:56:49.751Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:58:07.554Z] ✅ setPrice → $1573.9000 | micro=1573900000 | tx=44si5h1ZM3eyMB951mVDXccKajVZPNWai4gURhfdsNM2ay1oyWang6q6XksnkKqDoCCmygHXUWcb5ASWckcrSS7C
+[2025-11-03T01:58:08.115Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T01:59:25.035Z] ✅ setPrice → $1574.7000 | micro=1574700000 | tx=4MuyFNjnwBeSkom9RF2PFs4aah5vnUwr9FQKm3obxgxafU7pMRM8vbTAwYFKpPrdU5pyVeBYctvncbq6rSmifSbE
+[2025-11-03T01:59:25.449Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:00:44.022Z] ✅ setPrice → $1576.5000 | micro=1576500000 | tx=25LEaZtb9hyq54Zww5egKMhGDjpUpNrg58j9dWVHZQvYNVC7AUx7n3k1HXN1JZhGDUPvq87opBSdghjA3dJimJ86
+[2025-11-03T02:00:44.436Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:27:22.954Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T02:27:28.404Z] ✅ setPrice → $1579.1000 | micro=1579100000 | tx=3hQx57siXzSbDmEyAiSC7CqSC19ny1JjrimzD2CGvoyokFkuDpYWGW24T5c8psLpf7hnYtDRqPQdk6qnQGkeG2qu
+[2025-11-03T02:27:28.948Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:28:46.212Z] ✅ setPrice → $1579.6000 | micro=1579600000 | tx=2gEnK1Q2GCmUixKFE9LCrKKxpPTFLJkJQVYbmdPi7QcTjNJRGjyCaRCvE8hpuHKvxUFmB1yXdRAcmi6Vqbi4CrTw
+[2025-11-03T02:28:46.629Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:30:04.149Z] ✅ setPrice → $1581.8000 | micro=1581800000 | tx=YwyZPDZxebdZbLkvUFWsZVLGuG4vfFoAyRhUDaxvJAjfgKMVbEzFRLm1tUB2fgfYb9RjggCFv2WY3jHxqYuzMKZ
+[2025-11-03T02:30:04.568Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:31:22.240Z] ✅ setPrice → $1582.4000 | micro=1582400000 | tx=H1toq3ch3f2QJEyvdnoMsV87ehEtjX8Ji83AVd5u17BHx89umT8XwS9sEMEMVVguo3VK56xqR3RSjKh4mT2PCQ8
+[2025-11-03T02:31:22.645Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:32:43.583Z] ✅ setPrice → $1588.7000 | micro=1588700000 | tx=HQxjNakLwoDBEBw2BjpjGprR65gyjF4FqMkX9Hi8eP2V4mkjNBvuour58cS23ddBgarYQUDqgeurWivfSjeHSKa
+[2025-11-03T02:32:44.139Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:33:56.345Z] ✅ setPrice → $1587.6000 | micro=1587600000 | tx=49cBcrZzrLoYgz9bsKWZK2QGrbiSvL3LgMVz8EFmefR9wgzTZXgRh6n4rjpEgVtZxnKjHSdHt3FRD8PGT5F5fgjH
+[2025-11-03T02:33:56.645Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T02:33:56.745Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T02:35:04.817Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T02:35:11.954Z] ✅ setPrice → $1586.4000 | micro=1586400000 | tx=2uDUspvHaed5MCejocxVziwnpd69d9aY8QU5U8inuDys36ghDESNv1XMX2sCaHovXj2Lat7RhvwFtj6CH2kHjnP7
+[2025-11-03T02:35:12.510Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:31:57.535Z] 🔄 NG price daemon started (program=E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW, feed=8kQ3MGKdnUmoMEHxMTMwKdVJ8t4WeCLT9D2g6qxRouCc)
+[2025-11-03T11:32:12.582Z] ✅ setPrice → $1602.6000 | micro=1602600000 | tx=2dJNTZFDw8Ra7CAgm3k6RvfCMXDYbqTtiv6j6Af54i6XemHF2s4CF8pLYoUx3ZzSyJKryTGUc6TwyoW5Z3gjBKoA
+[2025-11-03T11:32:14.917Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:33:29.916Z] ✅ setPrice → $1602.1000 | micro=1602100000 | tx=2rDx7outd1qsVrbmF63pgyK1Vq3wuiS1whR11KFdFunTPZM4pfbzKHWLB9c8Z13xBQqF7q88srZfZhF691R2vqE3
+[2025-11-03T11:33:31.559Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:35:00.707Z] ✅ setPrice → $1602.8000 | micro=1602800000 | tx=5ex8iueQ9T82Lj29k66w9tJ73MymQk9DUdMP6ddXKFs7GEXdy7exuTa8ArkvvCwjVjcfn3AuQsWXe5kGZmUArBGb
+[2025-11-03T11:35:01.245Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:36:26.114Z] ✅ setPrice → $1603.2000 | micro=1603200000 | tx=c4yqmqfwXxhkqMLMA14SuHDEFtDoCFSay56wwoSECZvzezaEikqYMj42qWAtuE6YDgvwsVjEbTyJChRjqLnA2Wy
+[2025-11-03T11:36:27.130Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:37:46.132Z] ✅ setPrice → $1602.1000 | micro=1602100000 | tx=yBV7J1in4vXJeEH78PgvGoe4k6XDSUpRjSfFQRERhMPxAjbWPvu8RETCWTvDaYaErn4HYZwgnurxoEu1xDwYTSw
+[2025-11-03T11:37:46.259Z] ⚠️ update failed (1): failed to get recent blockhash: TypeError: fetch failed
+[2025-11-03T11:37:46.758Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:39:13.869Z] ✅ setPrice → $1602.6000 | micro=1602600000 | tx=2yBd58nwPbtdc6MoXxkTW15YZDSPx6wTGwfMVuTgAJsNzpJpPYvbxJ1tojfSHrUpTpcRjSpJqCYCgfbpnvfz9xkz
+[2025-11-03T11:39:15.526Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:40:35.756Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T11:40:37.139Z] ✅ setPrice → $1602.6000 | micro=1602600000 | tx=thay8qBuB6j1BKR5ZvTKNMdi5Lkff8AUgsBcGdhLWmyEmtRtyhjBfbnsYRo3JiDVEQKZ19XeRAX6N1LiaxCwyyy
+[2025-11-03T11:40:37.541Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:42:01.836Z] ✅ setPrice → $1604.7000 | micro=1604700000 | tx=2YKKtDyJeMpBWMM6WnpDcsUumVup8jbvtjr9hxLYfA2Nbv7iUQWSUa1swwGwLmzWpPGBqY1mjKwVBRQSdP3NnkJ8
+[2025-11-03T11:42:03.066Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:43:23.575Z] ✅ setPrice → $1605.1000 | micro=1605100000 | tx=2CRXWFqY86QDp5zkPEZ7EdWfcBpEDA5wAiyUwCpi28RyCsa1a1iy7y5mFYnrhCCEU2WF3hpPnhcQyxMvCXunbr3D
+[2025-11-03T11:43:26.928Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:44:39.780Z] ✅ setPrice → $1601.6000 | micro=1601600000 | tx=2zhWAgaLdotpvDwVHeYKDWYfUGvSgeJmVDJZL7RB1q7BYvzfTUiZxeEEfKtUXME6PBWHv7Dh5gBtHtBsoswGtCQY
+[2025-11-03T11:44:40.265Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:44:48.752Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T11:45:56.850Z] ✅ setPrice → $1600.8000 | micro=1600800000 | tx=3QUvkVyAnMYa1ocfikWWHteaW4ZLKj5VWenovySqWCsb1ykb7wG78Y3wu3sH92aqKK1gzV5Qk85dGs9MmWnxQdt5
+[2025-11-03T11:45:58.951Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:47:14.460Z] ✅ setPrice → $1600.5000 | micro=1600500000 | tx=27ErF8mhdHRZpmPj5Q9d5SDrLxxmLfhiRfUY1rNFzCD1wtmVsyB8VzCWqZHbS3LACben8W4tKrbUpFa4owrpM4G7
+[2025-11-03T11:47:14.870Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:48:39.941Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:477. Error Code: TooFrequent. Error Number: 6002. Error Message: Updates too frequent.
+[2025-11-03T11:48:44.882Z] ✅ setPrice → $1597.4000 | micro=1597400000 | tx=2Xz1MTqywfQLdN6cZrpgCz6MCdSh6asBze7TF6czR9Jsz7DDbBc4KZBJFDy7mHiSoY4oZepNiQa1UGZSkm2zoJkB
+[2025-11-03T11:48:47.854Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:49:58.683Z] ✅ setPrice → $1597.2000 | micro=1597200000 | tx=2FUKEGZ1igV1osuHfeh47fLD3gPY2sRjpjK3pVqsf8Eg93jR8p54XyRHzpRNfofq85wN1L4TtZopKNhCBWy2vnAJ
+[2025-11-03T11:49:59.079Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:51:28.074Z] ✅ setPrice → $1597.6000 | micro=1597600000 | tx=5cc99mKiNqboGDvvoKg6krUux3qzdfBn8ernYAKGcaF1u8Y4uLj9GsGuLGEwGHHR2QDu6mzjLEnnuCzhTrZHejzr
+[2025-11-03T11:51:29.137Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:53:09.612Z] ⚠️ update failed (1): Transaction was not confirmed in 30.00 seconds. It is unknown if it succeeded or failed. Check signature 4i3VDFLP8wANqAnXfJyev7k1TAQEjLWwV7W3kCmfDGmd1B3LFHZLh4tdrrMd6TGt4RBn7BFhcLYeQoAk8PyNNwfy using the Solana Explorer or CLI tools.
+[2025-11-03T11:53:09.664Z] ⚠️ update failed (2): Transaction was not confirmed in 30.00 seconds. It is unknown if it succeeded or failed. Check signature 2NWbC1SxJh8anCf84wGA655YBKMZJXJJPNvf6uRoKFdVHQYdAXP7ZKjJeNaHxMSsZ6mqftwL4kyqkKPrgo74fsvX using the Solana Explorer or CLI tools.
+[2025-11-03T11:54:04.538Z] ✅ setPrice → $1596.6000 | micro=1596600000 | tx=SbrVbj7JSpWkDYs7DicanoXp8RQUBVoyJrbvf2ztMTtkVGMD475Ybbg7rngr2gUvyvp2UYyweZEFdhbbDruiN8y
+[2025-11-03T11:54:07.230Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:55:27.796Z] ✅ setPrice → $1597.2000 | micro=1597200000 | tx=k5NvFP718PrknSfLzhJCGPspxL3ArEc6AJ3PeQPrDCGYNyB4u7znbeGwfXgzLJeW2nWD5DzVwY4UvdPWQjakwvg
+[2025-11-03T11:55:28.270Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:56:44.946Z] ⚠️ update failed (1): AnchorError thrown in programs/ng-price/src/lib.rs:476. Error Code: StaleTime. Error Number: 6001. Error Message: Timestamp not increasing.
+[2025-11-03T11:56:53.373Z] ✅ setPrice → $1596.7000 | micro=1596700000 | tx=2pgPQC2pPbXaVU5RV4eJZLCz6g2SvpJzGVfWNr94ZMH47WMCf43p6F1Hvj9XnoTJeJreeQwrhJgmNNoTLypM57sT
+[2025-11-03T11:56:54.594Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T11:57:45.322Z] ⚠️ update failed (1): fetch failed
+[2025-11-03T11:58:53.022Z] ✅ setPrice → $1599.2000 | micro=1599200000 | tx=YKRWBt2AYP4H2zmeVZxeKt9Wy8d9bjHGHdpsstfhuQC1H2voDHjZ1TMSuKzwBJtN4vLfsjkpKzJFnXJjyzoR6Ts
+[2025-11-03T11:58:53.442Z] ⚠️ Telegram failed: fetch failed
+[2025-11-03T12:00:23.713Z] ✅ setPrice → $1597.6000 | micro=1597600000 | tx=2xpPt59y6H85iFWRyoccxbg7pRZdoATipQueFtR9JpHjE8N2m7nAf5qkPFwQtnH62BQPJumbr6BVGKkjDupvQuZs
+[2025-11-03T12:00:25.594Z] ⚠️ Telegram failed: fetch failed
