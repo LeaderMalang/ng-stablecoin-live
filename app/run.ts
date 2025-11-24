@@ -13,7 +13,7 @@ import {
 // ---- config ----
 const RPC_URL = process.env.ANCHOR_PROVIDER_URL ?? "https://api.devnet.solana.com";
 const KEYPAIR_PATH = process.env.ANCHOR_WALLET ?? `${process.env.HOME}/.config/solana/id.json`;
-const PROGRAM_ID = new PublicKey("E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW");
+const PROGRAM_ID = new PublicKey("7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9");
 
 // load idl
 const idl = JSON.parse(fs.readFileSync("./target/idl/ng_price.json", "utf8"));
@@ -63,7 +63,7 @@ async function ensureAta({
     const [authPda] = await PublicKey.findProgramAddress([Buffer.from("auth")], PROGRAM_ID);
 
     // ---- helpers you must fill with your live addresses ----
-    const PEGGED_MINT = new PublicKey("3c6jS2Djng3pHtttaeUvEppqGDBDvEkCnQW7kucdcsxg");
+    const PEGGED_MINT = new PublicKey("9Tzijt9PE6pqMYda2HKfxt4v6SmfKPcnhz4uvCwda56m");
     //const QUOTE_MINT = new PublicKey("Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr");
 
 
@@ -74,7 +74,7 @@ async function ensureAta({
 
     console.log("USER_PEGGED_ATA:", USER_PEGGED_ATA.address.toBase58());
 
-    const USDC_MINT = new PublicKey("Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr"); // devnet USDC
+    const USDC_MINT = new PublicKey("4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"); // devnet USDC
     const TREASURY_AUTH_SEED = Buffer.from("treasury_auth");
 
     // MINT_VAULT (USDC devnet is usually LEGACY TOKEN_PROGRAM_ID)
@@ -481,10 +481,10 @@ async function ensureAta({
     //     const tx = new Transaction().add(ix);
     //     await sendAndConfirmTransaction(connection, tx, [wallet.payer]);
     // }
-    await initFeed();                  // run once
-    await setPriceMicroUsd(46000000);    // $4.60 / MMBtu (6 dp)
-    await initConfig(600);             // run once
-    await initTreasury(50, 0);        // 0.50% spread, 0.10% fee (example)
+    //await initFeed();                  // run once
+    await setPriceMicroUsd(10000000);    // $4.60 / MMBtu (6 dp)
+    //await initConfig(600);             // run once
+    //await initTreasury(50, 0);        // 0.50% spread, 0.10% fee (example)
 
     //await set_pause(true);              // pause
     //await set_pause(false);             // unpause
@@ -493,9 +493,9 @@ async function ensureAta({
     //await emergency_stop(false);
     // Example user to receive/mint NG
     // buy 1.000000 NG, and allow up to 5 USDC (5_000_000 base units)
-    await buyNg(new BN(1_000_000), new BN(5_000_000));
+    //await buyNg(new BN(1_000_000), new BN(5_000_000));
     // sell 0.500000 NG, require at least 2 USDC out
-    await sellNg(new BN(500_000), new BN(2_000_000));
+    //await sellNg(new BN(500_000), new BN(2_000_000));
     const USER_PUBKEY = wallet.publicKey;                 // or any other user
     //await adminMintNg(USER_PUBKEY, new BN(10_000_000));    // if decimals=6 → mints 1.000000 NG
 

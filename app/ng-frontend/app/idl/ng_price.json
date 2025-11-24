@@ -1,5 +1,5 @@
 {
-  "address": "E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW",
+  "address": "7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9",
   "metadata": {
     "name": "ng_price",
     "version": "0.1.0",
@@ -186,6 +186,116 @@
       ]
     },
     {
+      "name": "buy_ng",
+      "discriminator": [
+        203,
+        232,
+        175,
+        54,
+        102,
+        95,
+        217,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  95,
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "user_ng_ata",
+          "writable": true
+        },
+        {
+          "name": "stable_mint",
+          "writable": true
+        },
+        {
+          "name": "user_stable_ata",
+          "writable": true
+        },
+        {
+          "name": "stable_treasury",
+          "writable": true
+        },
+        {
+          "name": "mint_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_program_2022"
+        },
+        {
+          "name": "user",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "ng_amount",
+          "type": "u64"
+        },
+        {
+          "name": "max_stable_in",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "emergency_stop",
       "discriminator": [
         179,
@@ -230,60 +340,6 @@
       ]
     },
     {
-      "name": "execute",
-      "discriminator": [
-        130,
-        221,
-        242,
-        154,
-        13,
-        193,
-        189,
-        29
-      ],
-      "accounts": [
-        {
-          "name": "config",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  99,
-                  111,
-                  110,
-                  102,
-                  105,
-                  103
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "mint"
-        },
-        {
-          "name": "from"
-        },
-        {
-          "name": "to"
-        },
-        {
-          "name": "owner_delegate"
-        },
-        {
-          "name": "feed"
-        }
-      ],
-      "args": [
-        {
-          "name": "_amount",
-          "type": "u64"
-        }
-      ]
-    },
-    {
       "name": "init_config",
       "discriminator": [
         23,
@@ -316,7 +372,8 @@
           }
         },
         {
-          "name": "admin"
+          "name": "admin",
+          "signer": true
         },
         {
           "name": "mint"
@@ -415,6 +472,166 @@
         {
           "name": "max_change",
           "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "init_treasury",
+      "discriminator": [
+        105,
+        152,
+        173,
+        51,
+        158,
+        151,
+        49,
+        14
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "admin",
+          "signer": true
+        },
+        {
+          "name": "stable_mint"
+        },
+        {
+          "name": "stable_treasury",
+          "writable": true
+        },
+        {
+          "name": "treasury_authority",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "spread_bps",
+          "type": "u16"
+        },
+        {
+          "name": "fee_bps",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "sell_ng",
+      "discriminator": [
+        46,
+        26,
+        218,
+        8,
+        200,
+        227,
+        132,
+        138
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  103,
+                  95,
+                  102,
+                  101,
+                  101,
+                  100
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "writable": true
+        },
+        {
+          "name": "user_ng_ata",
+          "writable": true
+        },
+        {
+          "name": "stable_mint",
+          "writable": true
+        },
+        {
+          "name": "user_stable_ata",
+          "writable": true
+        },
+        {
+          "name": "stable_treasury",
+          "writable": true
+        },
+        {
+          "name": "treasury_authority"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "token_program_2022"
+        },
+        {
+          "name": "user",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "ng_amount",
+          "type": "u64"
+        },
+        {
+          "name": "min_stable_out",
+          "type": "u64"
         }
       ]
     },
@@ -672,6 +889,19 @@
       ]
     },
     {
+      "name": "BuyNgExecuted",
+      "discriminator": [
+        212,
+        18,
+        148,
+        100,
+        204,
+        114,
+        248,
+        60
+      ]
+    },
+    {
       "name": "EmergencyStopSet",
       "discriminator": [
         51,
@@ -722,6 +952,19 @@
         36,
         160
       ]
+    },
+    {
+      "name": "SellNgExecuted",
+      "discriminator": [
+        75,
+        163,
+        138,
+        18,
+        79,
+        159,
+        50,
+        149
+      ]
     }
   ],
   "errors": [
@@ -764,6 +1007,21 @@
       "code": 6007,
       "name": "EmergencyStopped",
       "msg": "Emergency stop is active"
+    },
+    {
+      "code": 6008,
+      "name": "MathOverflow",
+      "msg": "Math overflow"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidParam",
+      "msg": "Invalid parameter"
+    },
+    {
+      "code": 6010,
+      "name": "AlreadyInitialized",
+      "msg": "Already initialized"
     }
   ],
   "types": [
@@ -832,6 +1090,50 @@
       }
     },
     {
+      "name": "BuyNgExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "ng_amount",
+            "type": "u64"
+          },
+          {
+            "name": "stable_in",
+            "type": "u64"
+          },
+          {
+            "name": "fee_stable",
+            "type": "u64"
+          },
+          {
+            "name": "total_stable_in",
+            "type": "u64"
+          },
+          {
+            "name": "price_micro_usd",
+            "type": "i64"
+          },
+          {
+            "name": "spread_bps",
+            "type": "u16"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "now_unix",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "Config",
       "type": {
         "kind": "struct",
@@ -863,6 +1165,30 @@
           {
             "name": "emergency_stop",
             "type": "bool"
+          },
+          {
+            "name": "initialized",
+            "type": "bool"
+          },
+          {
+            "name": "stable_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "stable_treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "spread_bps",
+            "type": "u16"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "treasury_auth_bump",
+            "type": "u8"
           }
         ]
       }
@@ -955,6 +1281,10 @@
           {
             "name": "bump",
             "type": "u8"
+          },
+          {
+            "name": "initialized",
+            "type": "bool"
           }
         ]
       }
@@ -982,6 +1312,46 @@
           },
           {
             "name": "ema",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SellNgExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "user",
+            "type": "pubkey"
+          },
+          {
+            "name": "ng_amount",
+            "type": "u64"
+          },
+          {
+            "name": "stable_out",
+            "type": "u64"
+          },
+          {
+            "name": "fee_stable",
+            "type": "u64"
+          },
+          {
+            "name": "price_micro_usd",
+            "type": "i64"
+          },
+          {
+            "name": "spread_bps",
+            "type": "u16"
+          },
+          {
+            "name": "fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "now_unix",
             "type": "i64"
           }
         ]

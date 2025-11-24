@@ -5,7 +5,7 @@ resolution = true
 skip-lint = false
 
 [programs.devnet]
-ng_price = "E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW"
+ng_price = "7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9"
 
 [registry]
 url = "https://api.apr.dev"

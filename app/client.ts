@@ -50,7 +50,7 @@ function loadOrGenerateKeypair(path: string): Keypair {
 }
 
 // === Setup ===
-const PROGRAM_ID = new PublicKey("E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW");
+const PROGRAM_ID = new PublicKey("7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9");
 const provider = anchor.AnchorProvider.env();
 anchor.setProvider(provider);
 
@@ -99,7 +99,7 @@ console.log("Using mint:", mint.publicKey.toBase58());
     // Build metadata object
     const metadata = {
       mint: mint.publicKey,
-      name: "BLUE FLAME",
+      name: "BLUE FLAME TOKEN",
       symbol: "NGT",
       uri: "https://raw.githubusercontent.com/EasyEnd/metadata_ng/main/metadata.json",
       additionalMetadata: [],
@@ -147,7 +147,7 @@ console.log("Using mint:", mint.publicKey.toBase58());
         programId: TOKEN_2022_PROGRAM_ID,
         mint: mint.publicKey,
         metadata: mint.publicKey,
-        name: "BLUE FLAME",
+        name: "BLUE FLAME TOKEN",
         symbol: "NGT",
         uri: "https://raw.githubusercontent.com/EasyEnd/metadata_ng/main/metadata.json",
         mintAuthority: wallet.publicKey,

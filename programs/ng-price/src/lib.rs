@@ -12,7 +12,7 @@ use anchor_spl::token_2022::Token2022 as SplToken2022Program;
 use anchor_spl::token_2022::ID as SPL_TOKEN_2022_PROGRAM_ID;
 
 
-declare_id!("E4FFjZ5XvzZe6MEY8K5JyFC2Xgh5equHQNcfUaGbP5JW");
+declare_id!("7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9");
 
 // PDAs
 pub const AUTH_SEED: &[u8] = b"auth";
