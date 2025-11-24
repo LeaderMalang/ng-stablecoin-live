@@ -12,6 +12,7 @@ import {
   setPause,
   setParams,
   emergencyStop,
+  initTreasury,
 } from "@/lib/client";
 import { adminMintNg, adminBurnNg } from "@/lib/mintBurn";
 import { withToast } from "@/lib/withToast";
@@ -52,6 +53,12 @@ export default function AdminPanel() {
 
   const setBusyKey = (k: string, v: boolean) =>
     setBusy((prev) => ({ ...prev, [k]: v }));
+  // Stable / treasury form state
+  const [stableMintStr, setStableMintStr] = useState("");
+  const [stableTreasuryStr, setStableTreasuryStr] = useState("");
+  const [spreadBps, setSpreadBps] = useState("50");  // default 0.50%
+  const [feeBps, setFeeBps] = useState("10");        // default 0.10%
+
 
   // ---- helpers
   const requireReady = () => {
@@ -418,6 +425,117 @@ export default function AdminPanel() {
                 </button>
               </div>
             </section>
+            {/* Treasury / Market Maker Settings */}
+            <section className="bg-white/10 backdrop-blur-lg border border-white/20 p-6 rounded-2xl shadow-lg hover:shadow-xl transition">
+              <h2 className="text-xl font-semibold mb-4 text-emerald-300">
+                Treasury & Market Maker
+              </h2>
+
+              {/* Stable Mint */}
+              <div className="space-y-2 mb-3">
+                <label className="block text-sm mb-1 text-gray-200">
+                  Stable Mint (USDC)
+                </label>
+                <input
+                  className="bg-white/15 border border-white/20 rounded-xl p-2 w-full text-white placeholder-gray-300 focus:ring-2 focus:ring-emerald-400 outline-none"
+                  value={stableMintStr}
+                  onChange={(e) => setStableMintStr(e.target.value)}
+                  placeholder="USDC mint address"
+                />
+              </div>
+
+              {/* Stable Treasury ATA */}
+              <div className="space-y-2 mb-3">
+                <label className="block text-sm mb-1 text-gray-200">
+                  Treasury Stable ATA (owned by treasury_auth PDA)
+                </label>
+                <input
+                  className="bg-white/15 border border-white/20 rounded-xl p-2 w-full text-white placeholder-gray-300 focus:ring-2 focus:ring-emerald-400 outline-none"
+                  value={stableTreasuryStr}
+                  onChange={(e) => setStableTreasuryStr(e.target.value)}
+                  placeholder="Treasury USDC ATA address"
+                />
+              </div>
+
+              {/* Spread / Fee BPS */}
+              <div className="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label className="block text-sm mb-1 text-gray-200">
+                    Spread (bps)
+                  </label>
+                  <input
+                    className="bg-white/15 border border-white/20 rounded-xl p-2 w-full text-white placeholder-gray-300 focus:ring-2 focus:ring-emerald-400 outline-none"
+                    value={spreadBps}
+                    onChange={(e) => setSpreadBps(e.target.value)}
+                    placeholder="50 = 0.50%"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm mb-1 text-gray-200">
+                    Fee (bps)
+                  </label>
+                  <input
+                    className="bg-white/15 border border-white/20 rounded-xl p-2 w-full text-white placeholder-gray-300 focus:ring-2 focus:ring-emerald-400 outline-none"
+                    value={feeBps}
+                    onChange={(e) => setFeeBps(e.target.value)}
+                    placeholder="10 = 0.10%"
+                  />
+                </div>
+              </div>
+
+              <button
+                disabled={busy.initTreasury}
+                onClick={async () => {
+                  try {
+                    requireReady();
+
+                    const stableMint = safePk(stableMintStr, "Stable Mint");
+                    const stableTreasury = safePk(
+                      stableTreasuryStr,
+                      "Treasury Stable ATA"
+                    );
+
+                    const spread = parseNum(spreadBps, "Spread BPS");
+                    const fee = parseNum(feeBps, "Fee BPS");
+
+                    if (spread < 0 || spread > 10_000) {
+                      throw new Error("Spread BPS must be between 0 and 10000");
+                    }
+                    if (fee < 0 || fee > 10_000) {
+                      throw new Error("Fee BPS must be between 0 and 10000");
+                    }
+
+                    setBusyKey("initTreasury", true);
+                    await withToast(
+                      "Initializing Treasury",
+                      () =>
+                        initTreasury(program!, {
+                          admin: publicKey!,
+                          stableMint,
+                          stableTreasury,
+                          spreadBps: spread,
+                          feeBps: fee,
+                        }),
+                      { connection }
+                    );
+                  } catch (e) {
+                    toast.error(String(e));
+                  } finally {
+                    setBusyKey("initTreasury", false);
+                  }
+                }}
+                className={`w-full cursor-pointer py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 font-medium ${busy.initTreasury ? "bg-gray-400" : "bg-emerald-600"
+                  }`}
+              >
+                Save Treasury Settings
+              </button>
+
+              <p className="mt-3 text-xs text-gray-300">
+                This links NG to a USDC treasury owned by the program PDA and
+                sets spread + protocol fee used for buy/sell quotes.
+              </p>
+            </section>
+
           </div>
           <div className="md:col-span-1">
             {program ? <FeedWatcher program={program} connection={connection} /> : null}

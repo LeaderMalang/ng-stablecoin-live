@@ -66,6 +66,32 @@ pub struct EmergencyStopSet {
     pub active: bool,
 }
 
+
+#[event]
+pub struct BuyNgExecuted {
+    pub user: Pubkey,
+    pub ng_amount: u64,
+    pub stable_in: u64,
+    pub fee_stable: u64,
+    pub total_stable_in: u64,
+    pub price_micro_usd: i64,
+    pub spread_bps: u16,
+    pub fee_bps: u16,
+    pub now_unix: i64,
+}
+
+#[event]
+pub struct SellNgExecuted {
+    pub user: Pubkey,
+    pub ng_amount: u64,
+    pub stable_out: u64,
+    pub fee_stable: u64,
+    pub price_micro_usd: i64,
+    pub spread_bps: u16,
+    pub fee_bps: u16,
+    pub now_unix: i64,
+}
+
 // ---------------------
 // Instructions
 // ---------------------
@@ -345,7 +371,7 @@ pub mod ng_price {
         
         let cpi_stable = CpiContext::new(
             select_token_program(
-                &ctx.accounts.mint,
+                &ctx.accounts.stable_mint,
                 &ctx.accounts.token_program,
                 &ctx.accounts.token_program_2022,
             )?,
@@ -379,7 +405,18 @@ pub mod ng_price {
             signer,
         );
         anchor_spl::token_interface::mint_to(cpi_ng, ng_amount)?;
-
+        // 🎯 Emit swap event
+        emit!(BuyNgExecuted {
+            user: ctx.accounts.user.key(),
+            ng_amount,
+            stable_in,
+            fee_stable,
+            total_stable_in,
+            price_micro_usd: price_micro,
+            spread_bps: cfg.spread_bps,
+            fee_bps: cfg.fee_bps,
+            now_unix: now,
+        });
         Ok(())
     }
     pub fn sell_ng(
@@ -433,7 +470,7 @@ pub mod ng_price {
         
         let cpi_stable = CpiContext::new(
             select_token_program(
-                &ctx.accounts.mint,
+                &ctx.accounts.stable_mint,
                 &ctx.accounts.token_program,
                 &ctx.accounts.token_program_2022,
             )?,
@@ -455,7 +492,18 @@ pub mod ng_price {
             stable_out,
             st_decimals,
         )?;
-
+        
+        // 🎯 Emit swap event
+        emit!(SellNgExecuted {
+            user: ctx.accounts.user.key(),
+            ng_amount,
+            stable_out,
+            fee_stable,
+            price_micro_usd: price_micro,
+            spread_bps: cfg.spread_bps,
+            fee_bps: cfg.fee_bps,
+            now_unix: now,
+        });
         // NOTE: fee_stable remains in treasury as “house edge” if you want
 
         Ok(())

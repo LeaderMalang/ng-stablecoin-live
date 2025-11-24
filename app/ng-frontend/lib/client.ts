@@ -1,7 +1,7 @@
 // lib/client.ts
 import { BN, Program } from "@coral-xyz/anchor";
 import { PublicKey } from "@solana/web3.js";
-import { findAuthPda, findConfigPda, findFeedPda } from "./pdas";
+import { findAuthPda, findConfigPda, findFeedPda,findTreasuryAuthPda } from "./pdas";
 
 export async function initConfig(program: Program, {
   admin, mint,
@@ -80,4 +80,35 @@ export async function emergencyStop(program: Program, {
 }: { admin: PublicKey; active: boolean }) {
   const config = findConfigPda(program.programId);
   await program.methods.emergencyStop(active).accounts({ config, admin }).rpc();
+}
+
+
+// after emergencyStop / setParams / setFeedParams etc.
+
+export async function initTreasury(
+  program: Program,
+  args: {
+    admin: PublicKey;
+    stableMint: PublicKey;      // USDC mint
+    stableTreasury: PublicKey;  // ATA owned by treasury_auth PDA
+    spreadBps: number;          // e.g. 50 = 0.50%
+    feeBps: number;             // e.g. 10 = 0.10%
+  }
+) {
+  const { admin, stableMint, stableTreasury, spreadBps, feeBps } = args;
+
+  const configPda = findConfigPda(program.programId);
+  const treasuryAuthPda = findTreasuryAuthPda(program.programId);
+
+  return program.methods
+    .initTreasury(spreadBps, feeBps)
+    .accounts({
+      config: configPda,
+      admin,
+      stableMint,
+      stableTreasury,
+      treasuryAuthority: treasuryAuthPda,
+      systemProgram: PublicKey.default,
+    })
+    .rpc();
 }
