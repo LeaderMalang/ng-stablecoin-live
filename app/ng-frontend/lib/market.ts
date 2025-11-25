@@ -103,7 +103,7 @@ export async function sellNg(
       stableTreasury,
       treasuryAuthority: treasuryPda,
       tokenProgram: TOKEN_PROGRAM_ID,
-      tokenProgram2022: TOKEN_2022_PROGRAM_ID,
+      tokenProgram2022: TOKEN22,
       user,
     })
     .rpc();

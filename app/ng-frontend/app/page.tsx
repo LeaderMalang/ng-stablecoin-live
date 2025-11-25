@@ -8,12 +8,17 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import BuySellPanel from "@/components/BuySellPanel";
 import { getProgram } from "@/lib/program";
-
+import { PublicKey } from "@solana/web3.js";
 export default function Home() {
   const { connection } = useConnection();
   const wallet = useWallet();
   const { connected, publicKey } = wallet;
+  // Admin public key from env
+  const ADMIN_KEY = process.env.NEXT_PUBLIC_ADMIN_WALLET
+    ? new PublicKey(process.env.NEXT_PUBLIC_ADMIN_WALLET)
+    : null;
 
+  const isAdmin = ADMIN_KEY && publicKey && publicKey.equals(ADMIN_KEY);
   const program = useMemo(() => {
     if (!publicKey) return null;
     return getProgram(connection, wallet as any);
@@ -91,20 +96,22 @@ export default function Home() {
           <BuySellPanel program={program} connection={connection} />
         </motion.div>
 
-        {/* Admin Panel Link */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-          className="mt-10"
-        >
-          <Link
-            href="/admin"
-            className="inline-block px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-purple-500/40 hover:scale-105 transition-all duration-300"
+        {/* ✅ Admin Panel — only if admin wallet connected */}
+        {isAdmin && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.5 }}
+            className="mt-12"
           >
-            Go to Admin Panel
-          </Link>
-        </motion.div>
+            <Link
+              href="/admin"
+              className="inline-block px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full shadow-lg hover:shadow-purple-500/40 hover:scale-105 transition-all duration-300"
+            >
+              Go to Admin Panel
+            </Link>
+          </motion.div>
+        )}
 
         {/* Feature Cards */}
         <motion.div

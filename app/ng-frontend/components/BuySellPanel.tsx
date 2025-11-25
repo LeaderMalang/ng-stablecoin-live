@@ -13,14 +13,15 @@ import toast from "react-hot-toast";
 
 import { withToast } from "@/lib/withToast";
 import { findConfigPda, findFeedPda, findAuthPda } from "@/lib/pdas";
+import { useNgQuote } from "@/lib/hook"; // 👈 make sure this path matches your project
 
 const TOKEN_2022_PROGRAM_ID = new PublicKey(
   "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
 );
 
 // 🔧 ENV-BASED CONFIG
-const NG_MINT = new PublicKey(process.env.NEXT_PUBLIC_MINT!);               // NG token-2022 mint
-const STABLE_MINT = new PublicKey(process.env.NEXT_PUBLIC_STABLE_MINT!);     // e.g. devnet USDC
+const NG_MINT = new PublicKey(process.env.NEXT_PUBLIC_MINT!); // NG token-2022 mint
+const STABLE_MINT = new PublicKey(process.env.NEXT_PUBLIC_STABLE_MINT!); // e.g. devnet USDC
 const STABLE_TREASURY = new PublicKey(
   process.env.NEXT_PUBLIC_STABLE_TREASURY!
 ); // ATA owned by treasury PDA
@@ -49,6 +50,25 @@ export default function BuySellPanel({ program, connection }: Props) {
   const { publicKey, wallet } = useWallet();
   const [amountNg, setAmountNg] = useState("1");
   const [busy, setBusy] = useState<{ buy?: boolean; sell?: boolean }>({});
+
+  // 🔍 Live quotes for both sides, using same amount
+  const {
+    quote: buyQuote,
+    loading: buyQuoteLoading,
+  } = useNgQuote({
+    program,
+    ngAmount: amountNg,
+    side: "buy",
+  });
+
+  const {
+    quote: sellQuote,
+    loading: sellQuoteLoading,
+  } = useNgQuote({
+    program,
+    ngAmount: amountNg,
+    side: "sell",
+  });
 
   const requireReady = () => {
     if (!program) throw new Error("Program not ready");
@@ -221,11 +241,52 @@ export default function BuySellPanel({ program, connection }: Props) {
         Amount (NG)
       </label>
       <input
-        className="w-full mb-4 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full mb-3 px-3 py-2 rounded-xl bg-black/30 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
         value={amountNg}
         onChange={(e) => setAmountNg(e.target.value)}
         placeholder="1.0"
       />
+
+      {/* 🔹 Live quote preview */}
+      {(buyQuote || sellQuote) && (
+        <div className="mb-4 space-y-2 text-xs text-gray-200 bg-black/30 border border-white/15 rounded-xl p-3">
+          {buyQuote && (
+            <div>
+              <div className="text-[11px] uppercase tracking-wide text-gray-400 mb-1">
+                If you BUY
+              </div>
+              <div>
+                You will pay ≈{" "}
+                <span className="font-semibold">
+                  {buyQuote.totalIn.toFixed(4)} USDC
+                </span>
+              </div>
+              <div className="text-[11px] text-gray-400">
+                Notional: {buyQuote.stableNoFee.toFixed(4)} USDC — Fee:{" "}
+                {buyQuote.fee.toFixed(4)} USDC
+              </div>
+            </div>
+          )}
+
+          {sellQuote && (
+            <div className="pt-2 border-t border-white/10">
+              <div className="text-[11px] uppercase tracking-wide text-gray-400 mb-1">
+                If you SELL
+              </div>
+              <div>
+                You will receive ≈{" "}
+                <span className="font-semibold">
+                  {sellQuote.stableToUser.toFixed(4)} USDC
+                </span>
+              </div>
+              <div className="text-[11px] text-gray-400">
+                Notional: {sellQuote.stableNoFee.toFixed(4)} USDC — Fee kept in
+                treasury: {sellQuote.fee.toFixed(4)} USDC
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="flex gap-4 mt-2">
         <button
