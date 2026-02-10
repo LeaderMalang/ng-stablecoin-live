@@ -12,6 +12,13 @@ use anchor_spl::token_2022::Token2022 as SplToken2022Program;
 use anchor_spl::token_2022::ID as SPL_TOKEN_2022_PROGRAM_ID;
 
 
+
+use anchor_spl::token::TokenAccount as SplTokenAccount;
+use anchor_spl::token::Mint as SplMint;
+use anchor_spl::token::TransferChecked as SplTransferChecked;
+use anchor_spl::token::transfer_checked as spl_transfer_checked;
+
+
 declare_id!("7gB7fxhjF9mSRzAPFg4RNRyYoEfjSAxGWk9EkJisqqA9");
 
 // PDAs
@@ -366,8 +373,9 @@ pub mod ng_price {
         require!(total_stable_in <= max_stable_in, ErrorCode::Slippage);
 
         // 1) transfer stable from user -> treasury
-        require_keys_eq!(ctx.accounts.user_stable_ata.mint, cfg.stable_mint, ErrorCode::WrongMint);
-        require_keys_eq!(ctx.accounts.stable_treasury.mint, cfg.stable_mint, ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.user_stable_ata.mint, ctx.accounts.stable_mint.key(), ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.stable_treasury.mint, ctx.accounts.stable_mint.key(), ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.stable_treasury.owner, ctx.accounts.treasury_authority.key(), ErrorCode::Unauthorized);
         
         let cpi_stable = CpiContext::new(
             select_token_program(
@@ -448,6 +456,9 @@ pub mod ng_price {
         // fee can be taken by treasury (i.e. user receives stable_out, treasury keeps fee)
         require!(stable_out >= min_stable_out, ErrorCode::Slippage);
         // choose correct token program for STABLE mint (USDC → classic SPL)
+        require_keys_eq!(ctx.accounts.user_stable_ata.mint, ctx.accounts.stable_mint.key(), ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.stable_treasury.mint, ctx.accounts.stable_mint.key(), ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.stable_treasury.owner, ctx.accounts.treasury_authority.key(), ErrorCode::Unauthorized);
         
         // 1) burn NG from user
         let cpi_burn = CpiContext::new(
@@ -545,6 +556,45 @@ pub mod ng_price {
 
         Ok(())
     }
+    pub fn withdraw_treasury(
+    ctx: Context<WithdrawTreasury>,
+    amount: u64,
+    ) -> Result<()> {
+        let cfg = &ctx.accounts.config;
+        require_admin(cfg, &ctx.accounts.admin)?;
+
+        require_keys_eq!(ctx.accounts.stable_mint.key(), cfg.stable_mint, ErrorCode::WrongMint);
+        require_keys_eq!(ctx.accounts.stable_treasury.key(), cfg.stable_treasury, ErrorCode::BadFeedAccount);
+
+        require!(ctx.accounts.stable_treasury.amount >= amount, ErrorCode::MathOverflow);
+
+        let st_decimals = ctx.accounts.stable_mint.decimals;
+
+        let seeds: &[&[u8]] = &[
+            TREASURY_AUTH_SEED,
+            &[cfg.treasury_auth_bump],
+        ];
+        let signer = &[&seeds[..]];
+
+        let cpi_accounts = SplTransferChecked {
+            from:      ctx.accounts.stable_treasury.to_account_info(),
+            to:        ctx.accounts.destination_stable_ata.to_account_info(),
+            authority: ctx.accounts.treasury_authority.to_account_info(),
+            mint:      ctx.accounts.stable_mint.to_account_info(),
+        };
+
+        let cpi_ctx = CpiContext::new_with_signer(
+            ctx.accounts.token_program.to_account_info(),
+            cpi_accounts,
+            signer,
+        );
+
+        spl_transfer_checked(cpi_ctx, amount, st_decimals)?;
+
+        Ok(())
+    }
+
+
 
 
 
@@ -762,15 +812,18 @@ pub struct BuyNg<'info> {
     pub user_ng_ata: InterfaceAccount<'info, IfTokenAccount>,
 
     // Stable mint & accounts
-    #[account(mut, constraint = stable_mint.key() == config.stable_mint @ ErrorCode::WrongMint)]
+    #[account(mut)]
     pub stable_mint: InterfaceAccount<'info, IfMint>,
 
     #[account(mut)]
     pub user_stable_ata: InterfaceAccount<'info, IfTokenAccount>,
 
-    #[account(mut,
-        constraint = stable_treasury.key() == config.stable_treasury @ ErrorCode::BadFeedAccount)]
+    #[account(mut)]
     pub stable_treasury: InterfaceAccount<'info, IfTokenAccount>,
+
+    /// CHECK: PDA that owns `stable_treasury`
+    #[account(seeds=[TREASURY_AUTH_SEED], bump = config.treasury_auth_bump)]
+    pub treasury_authority: UncheckedAccount<'info>,
 
     // NG mint authority PDA
     /// CHECK:
@@ -799,16 +852,17 @@ pub struct SellNg<'info> {
     pub user_ng_ata: InterfaceAccount<'info, IfTokenAccount>,
 
     // Stable side
-    #[account(mut, constraint = stable_mint.key() == config.stable_mint @ ErrorCode::WrongMint)]
+    #[account(mut)]
     pub stable_mint: InterfaceAccount<'info, IfMint>,
 
     #[account(mut)]
     pub user_stable_ata: InterfaceAccount<'info, IfTokenAccount>,
 
-    #[account(mut, constraint = stable_treasury.key() == config.stable_treasury @ ErrorCode::BadFeedAccount)]
+    #[account(mut)]
     pub stable_treasury: InterfaceAccount<'info, IfTokenAccount>,
 
     /// CHECK: PDA that owns `stable_treasury`
+    #[account(seeds=[TREASURY_AUTH_SEED], bump = config.treasury_auth_bump)]
     pub treasury_authority: UncheckedAccount<'info>,
 
     /// CHECK: classic SPL Token program (Tokenkeg...)
@@ -817,6 +871,44 @@ pub struct SellNg<'info> {
     pub token_program_2022: UncheckedAccount<'info>,
     pub user: Signer<'info>,
 }
+#[derive(Accounts)]
+pub struct WithdrawTreasury<'info> {
+    #[account(mut, seeds=[CFG_SEED], bump)]
+    pub config: Account<'info, Config>,
+
+    pub admin: Signer<'info>,
+
+    // Stable mint (USDC, classic SPL)
+    #[account(
+        mut,
+        constraint = stable_mint.key() == config.stable_mint @ ErrorCode::WrongMint
+    )]
+    pub stable_mint: Account<'info, SplMint>,
+
+    // Treasury ATA (owned by treasury_authority PDA)
+    #[account(
+        mut,
+        constraint = stable_treasury.key() == config.stable_treasury @ ErrorCode::BadFeedAccount
+    )]
+    pub stable_treasury: Account<'info, SplTokenAccount>,
+
+    /// CHECK: PDA that owns `stable_treasury`
+    #[account(
+        seeds=[TREASURY_AUTH_SEED],
+        bump = config.treasury_auth_bump
+    )]
+    pub treasury_authority: UncheckedAccount<'info>,
+
+    // Destination (admin USDC ATA)
+    #[account(
+        mut,
+        constraint = destination_stable_ata.mint == stable_mint.key() @ ErrorCode::WrongMint
+    )]
+    pub destination_stable_ata: Account<'info, SplTokenAccount>,
+
+    pub token_program: Program<'info, SplTokenProgram>, // 👈 only classic Tokenkeg
+}
+
 
 #[account]
 pub struct Config {
